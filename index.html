@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keven Atef — Full Stack Developer | React, Node.js & Modern Web Apps</title>
-    <meta name="description" content="Keven Atef is a 16-year-old Full Stack Web Developer from Asyut, Egypt, specializing in React, Node.js, Express, MongoDB & PostgreSQL. He builds complete, responsive web applications from frontend to backend — and is available for freelance projects.">
+    <meta name="description" content="Keven Atef is a 17-year-old Full Stack Web Developer from Asyut, Egypt, specializing in React, Node.js, Express, MongoDB & PostgreSQL. He builds complete, responsive web applications from frontend to backend — and is available for freelance projects.">
     <meta name="keywords" content="Keven Atef, Full Stack Developer, Web Developer Egypt, React Developer, Node.js Developer, Backend Developer, Portfolio, Asyut, Frontend Developer, JavaScript Developer">
     <meta name="author" content="Keven Atef">
     <meta name="robots" content="index, follow">
@@ -20,7 +20,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kevenatef.github.io/kevenatef/">
     <meta property="og:title" content="Keven Atef — Full Stack Developer">
-    <meta property="og:description" content="16-year-old Full Stack Web Developer from Egypt building complete web applications from frontend to backend with modern technologies.">
+    <meta property="og:description" content="17-year-old Full Stack Web Developer from Egypt building complete web applications from frontend to backend with modern technologies.">
     <meta property="og:image" content="https://kevenatef.github.io/kevenatef/images/keven.jpg">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="886">
@@ -31,7 +31,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Keven Atef — Full Stack Developer">
-    <meta name="twitter:description" content="16-year-old Full Stack Web Developer from Egypt building complete web applications from frontend to backend with modern technologies.">
+    <meta name="twitter:description" content="17-year-old Full Stack Web Developer from Egypt building complete web applications from frontend to backend with modern technologies.">
     <meta name="twitter:image" content="https://kevenatef.github.io/kevenatef/images/keven.jpg">
 
     <meta name="theme-color" content="#f4efe6">
@@ -54,7 +54,7 @@
           "@id": "https://kevenatef.github.io/kevenatef/#keven",
           "name": "Keven Atef",
           "jobTitle": "Full Stack Web Developer",
-          "description": "16-year-old Full Stack Web Developer from Asyut, Egypt, building complete web applications from frontend to backend with modern technologies.",
+          "description": "17-year-old Full Stack Web Developer from Asyut, Egypt, building complete web applications from frontend to backend with modern technologies.",
           "url": "https://kevenatef.github.io/kevenatef/",
           "image": "https://kevenatef.github.io/kevenatef/images/keven.jpg",
           "email": "mailto:keven.atef27@gmail.com",
@@ -358,6 +358,21 @@
             transition: opacity .3s ease, visibility .3s ease;
         }
         .mob-nav.open { opacity: 1; visibility: visible; }
+        .mob-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 46px;
+            height: 46px;
+            background: none;
+            border: 2px solid var(--paper);
+            color: var(--paper);
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .mob-close:hover { color: var(--accent); border-color: var(--accent); }
+        .form-msg.error { color: #c0392b; }
         .mob-nav a {
             font-family: 'Space Mono', monospace;
             font-weight: 700;
@@ -1048,7 +1063,7 @@
             .hero-top { flex-direction: column; }
             .hero-status { border-right: none; border-bottom: 2px solid var(--ink); }
             .hero-coords { display: none; }
-            .hero-photo { width: min(80%, 380px); margin-top: clamp(-64px, -6vw, -30px); }
+            .hero-photo { width: min(80%, 380px); margin-top: 1.5rem; }
             .orbit-badge { width: 96px; height: 96px; top: -26px; right: -18px; }
             .about-cols { grid-template-columns: 1fr; }
             .about-big-idx { display: none; }
@@ -1077,6 +1092,7 @@
             .strip-cell:last-child { border-bottom: none; }
             .hero-btns .btn { width: 100%; justify-content: center; }
             .btt { bottom: 1.1rem; right: 1.1rem; }
+            .hero-name { font-size: clamp(2.6rem, 13vw, 3.4rem); }
         }
 
         /* ============ PAGE LOADER ============ */
@@ -1211,6 +1227,7 @@
 
     <!-- Mobile navigation -->
     <div class="mob-nav" id="mobNav">
+        <button type="button" class="mob-close" id="mobClose" aria-label="Close menu">&times;</button>
         <a href="#home"><i>01</i>Home</a>
         <a href="#about"><i>02</i>About</a>
         <a href="#skills"><i>03</i>Skills</a>
@@ -1247,7 +1264,7 @@
                 <div class="hero-meta mono">Full Stack Web Developer — Asyut, Egypt</div>
 
                 <p class="hero-desc">
-                    I'm a 16-year-old developer building complete web applications from
+                    I'm a 17-year-old developer building complete web applications from
                     frontend to backend — intuitive interfaces, robust APIs and databases
                     that scale.
                 </p>
@@ -1295,7 +1312,7 @@
             <div class="about-cols">
                 <div class="about-text reveal">
                     <p class="about-lead">
-                        Hi! I'm a 16-year-old <strong>Full Stack Web Developer</strong> from Egypt,
+                        Hi! I'm a 17-year-old <strong>Full Stack Web Developer</strong> from Egypt,
                         passionate about building complete web applications from the ground up.
                     </p>
                     <p>
@@ -1768,6 +1785,8 @@
             burger.setAttribute('aria-expanded', String(open));
         });
 
+        document.getElementById('mobClose').addEventListener('click', closeNav);
+
         mobNav.querySelectorAll('a').forEach(function(a) {
             a.addEventListener('click', closeNav);
         });
@@ -1841,14 +1860,22 @@
                 body: new FormData(form),
                 headers: { 'Accept': 'application/json' }
             }).then(function(r) {
+                var msg = document.getElementById('formMsg');
                 if (r.ok) {
-                    document.getElementById('formMsg').classList.add('show');
+                    msg.textContent = "\u2713 Message sent! I'll get back to you soon.";
+                    msg.classList.remove('error');
+                    msg.classList.add('show');
                     form.reset();
-                    setTimeout(function() {
-                        document.getElementById('formMsg').classList.remove('show');
-                    }, 5000);
+                    setTimeout(function() { msg.classList.remove('show'); }, 5000);
+                } else {
+                    showFormError();
                 }
-            }).catch(function() {});
+            }).catch(function() { showFormError(); });
+            function showFormError() {
+                var msg = document.getElementById('formMsg');
+                msg.textContent = "Something went wrong. Please try again or email keven.atef27@gmail.com";
+                msg.classList.add('error', 'show');
+            }
         });
     </script>
 
