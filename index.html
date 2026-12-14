@@ -1879,5 +1879,55 @@
         });
     </script>
 
+    <!-- ==================================================================
+         SITE SHUTDOWN OVERLAY  ===  START MARKER
+         HOW TO BRING THE SITE BACK: delete this whole block, from this
+         START MARKER line down to the END MARKER line below (including the
+         markers), then commit. Nothing else in the page was changed, so
+         removing this block restores the site exactly as it was.
+         ================================================================== -->
+    <style id="shutdown-overlay-style">
+        html, body { overflow: hidden !important; overscroll-behavior: none !important; height: 100% !important; }
+        body > *:not(#shutdown-overlay) { pointer-events: none !important; }
+        #shutdown-overlay {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            min-height: 100dvh !important;
+            z-index: 2147483647 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 0 !important;
+            padding: 24px !important;
+            box-sizing: border-box !important;
+            background: #0d0d0d !important;
+            color: #f4efe6 !important;
+            text-align: center !important;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+            -webkit-user-select: none;
+            user-select: none;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        #shutdown-overlay p {
+            margin: 0 !important;
+            max-width: 22ch;
+            font-size: clamp(24px, 7vw, 56px) !important;
+            line-height: 1.25 !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.01em;
+            color: #f4efe6 !important;
+        }
+    </style>
+    <div id="shutdown-overlay" role="alertdialog" aria-modal="true" aria-label="Keven has shut this down">
+        <p>Keven has shut this down</p>
+    </div>
+    <!-- ==================================================================
+         SITE SHUTDOWN OVERLAY  ===  END MARKER
+         ================================================================== -->
+
 </body>
 </html>
